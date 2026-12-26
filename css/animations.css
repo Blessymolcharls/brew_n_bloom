@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Brew & Bloom — Environmental & UI Animations
+   ========================================================================== */
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -24px 64px;
+  }
+}
+
+@keyframes rainFallSlow {
+  0% {
+    background-position: 10px 0;
+  }
+  100% {
+    background-position: -14px 48px;
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.5;
+    transform: translateY(-14px) translateX(3px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) translateX(-2px) scale(1.25);
+  }
+}
+
+@keyframes lampGlow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes lampSway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes idleBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes bubbleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes clickPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.94);
+  }
+  75% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.screen.is-active {
+  animation: screenFadeIn 240ms ease-out;
+}
+
+.anim-steam {
+  animation: steamRise 2.4s steps(8, end) infinite;
+}
+
+.anim-steam--delay-1 {
+  animation-delay: 0.8s;
+}
+
+.anim-steam--delay-2 {
+  animation-delay: 1.6s;
+}
+
+.anim-lamp-glow {
+  animation: lampGlow 3.6s ease-in-out infinite;
+}
+
+.anim-lamp-sway {
+  transform-origin: top center;
+  animation: lampSway 5.5s ease-in-out infinite;
+}
+
+.anim-idle-bob {
+  animation: idleBob 2.2s steps(2, end) infinite;
+}
+
+.anim-idle-bob--slow {
+  animation-duration: 2.8s;
+  animation-delay: 0.4s;
+}
+
+.anim-idle-bob--offset {
+  animation-duration: 2.5s;
+  animation-delay: 0.9s;
+}
+
+.anim-bubble-float {
+  animation: bubbleFloat 2.6s ease-in-out infinite;
+}
+
+.is-popping {
+  animation: clickPop 220ms ease-out;
+}
+
+/* Rain Layer */
+.rain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      108deg,
+      transparent 0 12px,
+      var(--color-rain-drop) 12px 14px,
+      transparent 14px 28px
+    );
+  background-size: 48px 64px;
+  opacity: 0.72;
+  animation: rainFall 0.75s linear infinite;
+}
+
+.rain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      108deg,
+      transparent 0 18px,
+      rgba(245, 230, 211, 0.35) 18px 20px,
+      transparent 20px 36px
+    );
+  background-size: 36px 48px;
+  animation: rainFallSlow 1.05s linear infinite;
+}
+
+body[data-rain="false"] .rain-overlay,
+body[data-rain="false"] .rain-overlay::after {
+  display: none;
+}

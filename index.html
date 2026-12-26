@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew &amp; Bloom — Cozy Café Management</title>
+  <meta name="description" content="Brew & Bloom — A cozy, cottagecore pixel-art café management game." />
+  <link rel="icon" type="image/svg+xml" href="assets/food/coffee.svg" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       SCREEN 1: MAIN MENU
+       ======================================================================= -->
+  <section id="screen-menu" class="screen menu-screen is-active" aria-label="Main Menu">
+    <div class="menu-backdrop" aria-hidden="true">
+      <div class="menu-backdrop__wall"></div>
+
+      <div class="menu-backdrop__lamps">
+        <div class="menu-lamp anim-lamp-sway">
+          <div class="menu-lamp__glow anim-lamp-glow"></div>
+          <img class="menu-lamp__sprite pixel-art" src="assets/furniture/hanging-lamp.svg" alt="" />
+        </div>
+        <div class="menu-lamp anim-lamp-sway">
+          <div class="menu-lamp__glow anim-lamp-glow"></div>
+          <img class="menu-lamp__sprite pixel-art" src="assets/furniture/hanging-lamp.svg" alt="" />
+        </div>
+        <div class="menu-lamp anim-lamp-sway">
+          <div class="menu-lamp__glow anim-lamp-glow"></div>
+          <img class="menu-lamp__sprite pixel-art" src="assets/furniture/hanging-lamp.svg" alt="" />
+        </div>
+      </div>
+
+      <div class="menu-backdrop__window">
+        <img class="menu-backdrop__window-sky pixel-art" src="assets/backgrounds/window-sky.svg" alt="" />
+        <div class="rain-overlay"></div>
+        <div class="menu-backdrop__window-mullion"></div>
+      </div>
+
+      <img class="menu-backdrop__shelf pixel-art" src="assets/furniture/wooden-shelf.svg" alt="" />
+
+      <div class="menu-backdrop__counter"></div>
+      <img class="menu-backdrop__plant pixel-art" src="assets/furniture/potted-plant.svg" alt="" />
+      <img class="menu-backdrop__mug pixel-art" src="assets/food/coffee.svg" alt="" />
+      <div class="menu-steam">
+        <span class="steam-puff anim-steam"></span>
+        <span class="steam-puff anim-steam anim-steam--delay-1"></span>
+        <span class="steam-puff anim-steam anim-steam--delay-2"></span>
+      </div>
+    </div>
+
+    <div class="menu-topbar">
+      <button
+        id="btn-menu-sound"
+        type="button"
+        class="pixel-btn pixel-btn--icon"
+        aria-pressed="true"
+        aria-label="Sound: On"
+      >
+        <img class="pixel-icon pixel-art" src="assets/ui/sound-on.svg" alt="" />
+        <span data-sound-label>Sound On</span>
+      </button>
+    </div>
+
+    <main class="menu-content">
+      <header class="menu-title-plaque">
+        <div class="menu-emblem">
+          <img class="pixel-icon pixel-art" src="assets/food/coffee.svg" alt="" />
+          <span>Cozy Corner Café</span>
+        </div>
+        <h1 id="menu-title" class="menu-title">BREW &amp; BLOOM</h1>
+        <p id="menu-subtitle" class="menu-subtitle">A little café, a lot of warmth.</p>
+      </header>
+
+      <nav class="wood-panel menu-nav" aria-label="Game Navigation">
+        <button id="btn-new-game" type="button" class="pixel-btn pixel-btn--primary">
+          New Game
+        </button>
+        <button id="btn-continue" type="button" class="pixel-btn" disabled>
+          <span>
+            Continue
+            <span class="menu-continue-hint">No saved café yet (Phase 2)</span>
+          </span>
+        </button>
+        <button id="btn-menu-tutorial" type="button" class="pixel-btn pixel-btn--sage">
+          How to Play
+        </button>
+        <button id="btn-menu-settings" type="button" class="pixel-btn">
+          Settings
+        </button>
+      </nav>
+    </main>
+
+    <div id="menu-version" class="menu-version">v0.1.0 · Phase 1</div>
+  </section>
+
+  <!-- =======================================================================
+       SCREEN 2: MAIN GAME SCREEN
+       ======================================================================= -->
+  <section id="screen-game" class="screen game-screen" aria-label="Brew and Bloom Game" aria-hidden="true">
+    <!-- Top HUD -->
+    <header class="wood-panel game-hud">
+      <div class="hud-group">
+        <div class="hud-stat" title="Current Day">
+          <span class="hud-stat__label">Day</span>
+          <span id="hud-day">Day 01</span>
+        </div>
+        <div class="hud-stat" title="Remaining Time">
+          <img class="pixel-icon pixel-art" src="assets/ui/clock.svg" alt="Time" />
+          <span id="hud-time">02:45</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-stat hud-stat--gold" title="Coin Balance">
+          <img class="pixel-icon pixel-art" src="assets/ui/coin.svg" alt="Coins" />
+          <span id="hud-coins">120</span>
+        </div>
+        <div class="hud-stat hud-stat--rose" title="Customer Satisfaction">
+          <img class="pixel-icon pixel-art" src="assets/ui/heart.svg" alt="Satisfaction" />
+          <span id="hud-satisfaction">4.8 ★</span>
+          <div class="hud-satisfaction-meter" aria-hidden="true">
+            <div id="hud-satisfaction-fill" class="hud-satisfaction-fill" style="width: 92%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <button
+          id="btn-objectives-toggle"
+          type="button"
+          class="pixel-btn pixel-btn--icon pixel-btn--sage hud-objectives-toggle"
+          aria-label="Toggle Daily Objectives"
+        >
+          Goals
+        </button>
+        <button
+          id="btn-hud-sound"
+          type="button"
+          class="pixel-btn pixel-btn--icon"
+          aria-pressed="true"
+          aria-label="Sound: On"
+        >
+          <img class="pixel-icon pixel-art" src="assets/ui/sound-on.svg" alt="" />
+        </button>
+        <button
+          id="btn-pause"
+          type="button"
+          class="pixel-btn pixel-btn--icon pixel-btn--primary"
+          aria-label="Pause Game (Esc)"
+        >
+          <img class="pixel-icon pixel-art" src="assets/ui/pause.svg" alt="" />
+          <span>Pause</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Central 2D Café Environment -->
+    <div class="cafe-stage-wrap">
+      <div class="cafe-scene" role="region" aria-label="2D Café Interior">
+        <!-- Upper Wall, Lamps, Rainy Window, Chalkboard, Shelves, Entrance -->
+        <div class="cafe-wall">
+          <div class="cafe-lamps" aria-hidden="true">
+            <div class="cafe-lamp anim-lamp-sway">
+              <div class="cafe-lamp__glow anim-lamp-glow"></div>
+              <img class="cafe-lamp__sprite pixel-art" src="assets/furniture/hanging-lamp.svg" alt="" />
+            </div>
+            <div class="cafe-lamp anim-lamp-sway">
+              <div class="cafe-lamp__glow anim-lamp-glow"></div>
+              <img class="cafe-lamp__sprite pixel-art" src="assets/furniture/hanging-lamp.svg" alt="" />
+            </div>
+            <div class="cafe-lamp anim-lamp-sway">
+              <div class="cafe-lamp__glow anim-lamp-glow"></div>
+              <img class="cafe-lamp__sprite pixel-art" src="assets/furniture/hanging-lamp.svg" alt="" />
+            </div>
+          </div>
+
+          <!-- Customer Entrance -->
+          <div class="cafe-entrance" aria-label="Customer Entrance">
+            <div class="cafe-entrance__glass">
+              <div class="rain-overlay"></div>
+            </div>
+            <span class="cafe-entrance__sign">OPEN</span>
+          </div>
+
+          <!-- Rainy Window -->
+          <div class="cafe-window" aria-label="Rainy Café Window">
+            <img class="cafe-window__sky pixel-art" src="assets/backgrounds/window-sky.svg" alt="" />
+            <div class="rain-overlay"></div>
+            <div class="cafe-window__mullions"></div>
+          </div>
+
+          <!-- Today's Menu Chalkboard -->
+          <div class="cafe-chalkboard">
+            <div class="cafe-chalkboard__title">TODAY'S MENU</div>
+            <p class="cafe-chalkboard__sub">Coffee · Matcha · Fresh Pastries<br />Baked with warmth</p>
+          </div>
+
+          <!-- Wooden Shelf -->
+          <img class="cafe-shelf pixel-art" src="assets/furniture/wooden-shelf.svg" alt="Wooden shelf with jars and plants" />
+        </div>
+
+        <!-- Daily Objectives Card -->
+        <aside id="objectives-card" class="objectives-card" aria-label="Daily Objectives">
+          <div class="objectives-card__header">
+            <h2 class="objectives-card__title">Daily Objectives</h2>
+            <span aria-hidden="true">✿</span>
+          </div>
+          <ul id="objectives-list" class="objectives-list"></ul>
+        </aside>
+
+        <!-- Behind-Counter Kitchen, Coffee Station, Pastry Display & Service Counter -->
+        <div class="cafe-counter-zone">
+          <div class="counter-props">
+            <div class="station-espresso" aria-label="Coffee Preparation Station">
+              <div class="station-espresso__steam" aria-hidden="true">
+                <span class="steam-puff anim-steam"></span>
+                <span class="steam-puff anim-steam anim-steam--delay-1"></span>
+              </div>
+              <img class="pixel-art" src="assets/furniture/espresso-machine.svg" alt="Coffee Machine" />
+            </div>
+
+            <img class="station-barista pixel-art anim-idle-bob" src="assets/characters/barista.svg" alt="Café Barista" />
+
+            <img class="station-pastry pixel-art" src="assets/furniture/pastry-display.svg" alt="Pastry Display Cabinet" />
+          </div>
+
+          <div class="counter-plank" aria-label="Service Counter">
+            <span class="counter-plank__label">SERVICE COUNTER</span>
+          </div>
+        </div>
+
+        <!-- Customer Waiting Area & 3 Customer Positions -->
+        <div class="cafe-floor">
+          <div class="cafe-waiting-area" aria-label="Waiting Area">
+            <img class="cafe-plant pixel-art" src="assets/furniture/potted-plant.svg" alt="" />
+            <div class="cafe-bench" aria-hidden="true"></div>
+          </div>
+
+          <div id="customer-slots" class="customer-slots" aria-label="Customer Positions"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Kitchen & Food Selection Bar -->
+    <section class="wood-panel kitchen-tray" aria-label="Kitchen Food Selection">
+      <div class="kitchen-tray__header">
+        <h2 class="kitchen-tray__title">KITCHEN — SELECT AN ITEM TO SERVE</h2>
+        <div id="kitchen-selection" class="kitchen-tray__selection">Select an item to prepare</div>
+      </div>
+      <div id="kitchen-grid" class="kitchen-grid" role="group" aria-label="Café Menu Items"></div>
+    </section>
+  </section>
+
+  <!-- =======================================================================
+       REUSABLE MODAL SHELL (Pause, Settings, Tutorial, End-of-Day Summary)
+       ======================================================================= -->
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div
+      id="modal-dialog"
+      class="parchment-panel modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <header class="modal-header">
+        <h2 id="modal-title" class="modal-title">Dialog</h2>
+        <button id="btn-modal-close" type="button" class="pixel-btn modal-close" aria-label="Close modal">
+          ✕
+        </button>
+      </header>
+      <div id="modal-body" class="modal-body"></div>
+      <footer id="modal-footer" class="modal-footer"></footer>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="game-toast" class="game-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

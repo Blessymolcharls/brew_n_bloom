@@ -1,0 +1,378 @@
+/* ==========================================================================
+   Brew & Bloom — Reusable Components (Order Bubbles, Patience, Modals, Cards)
+   ========================================================================== */
+
+/* Customer Order Bubble */
+.order-bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  min-width: 72px;
+  padding: 0.38rem 0.55rem;
+  background-color: var(--color-cream-bright);
+  border: 3px solid var(--color-espresso);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 rgba(36, 27, 22, 0.32);
+}
+
+.order-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid var(--color-espresso);
+}
+
+.order-bubble__icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.order-bubble__label {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+}
+
+/* Customer Patience Bar */
+.patience-bar {
+  width: 64px;
+  height: 8px;
+  padding: 1px;
+  background-color: var(--color-espresso-deep);
+  border: 2px solid var(--color-espresso);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.patience-bar__fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 250ms ease;
+}
+
+.patience-bar__fill--high {
+  background-color: var(--color-sage);
+}
+
+.patience-bar__fill--medium {
+  background-color: var(--color-gold);
+}
+
+.patience-bar__fill--low {
+  background-color: var(--color-rose);
+}
+
+/* Daily Objectives Floating Note */
+.objectives-card {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 220px;
+  padding: 0.65rem 0.75rem;
+  background-color: rgba(245, 230, 211, 0.95);
+  border: 3px solid var(--color-espresso);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 0 rgba(36, 27, 22, 0.34);
+  z-index: var(--z-hud);
+}
+
+.objectives-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px dashed var(--color-coffee);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.45rem;
+}
+
+.objectives-card__title {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  text-transform: uppercase;
+}
+
+.objectives-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.objective-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--color-espresso);
+}
+
+.objective-item__check {
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-espresso);
+  border-radius: 3px;
+  background-color: var(--color-cream-bright);
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.objective-item.is-done .objective-item__check {
+  background-color: var(--color-sage);
+}
+
+.objective-item.is-done .objective-item__text {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+@media (max-width: 960px) {
+  .objectives-card {
+    display: none;
+  }
+
+  .objectives-card.is-open-mobile {
+    display: block;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+}
+
+/* Modal Backdrop & Reusable Dialog */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(24, 17, 13, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 1.25rem;
+  animation: screenFadeIn 180ms ease-out;
+}
+
+.modal-dialog--wide {
+  max-width: 600px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 1rem;
+  border-bottom: 3px dashed var(--color-coffee);
+}
+
+.modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  color: var(--color-espresso);
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--color-cream-muted);
+}
+
+/* Pause Menu Stack */
+.pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Settings Rows */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.8rem;
+  background-color: var(--color-cream-bright);
+  border: 2px solid var(--color-coffee);
+  border-radius: var(--radius-pixel);
+}
+
+.setting-row__title {
+  font-family: var(--font-pixel);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.setting-row__desc {
+  font-size: 0.78rem;
+  color: var(--color-coffee);
+}
+
+.toggle-btn {
+  min-width: 72px;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.76rem;
+}
+
+.toggle-btn[aria-pressed="true"] {
+  background-color: var(--color-sage);
+}
+
+.toggle-btn[aria-pressed="false"] {
+  background-color: var(--color-rose);
+}
+
+/* Tutorial Journal Cards */
+.tutorial-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.tutorial-card {
+  padding: 0.75rem;
+  background-color: var(--color-cream-bright);
+  border: 2px solid var(--color-coffee);
+  border-radius: var(--radius-pixel);
+}
+
+.tutorial-card__step {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  margin-bottom: 0.35rem;
+  background-color: var(--color-gold);
+  border: 2px solid var(--color-espresso);
+  border-radius: 4px;
+  font-family: var(--font-pixel);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.tutorial-card__title {
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
+  margin-bottom: 0.25rem;
+}
+
+.tutorial-card__text {
+  font-size: 0.8rem;
+  color: var(--color-wood-dark);
+}
+
+@media (max-width: 560px) {
+  .tutorial-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* End-of-Day Summary Ledger */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.summary-tile {
+  padding: 0.7rem;
+  background-color: var(--color-cream-bright);
+  border: 2px solid var(--color-coffee);
+  border-radius: var(--radius-pixel);
+  text-align: center;
+}
+
+.summary-tile__label {
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  color: var(--color-coffee);
+  text-transform: uppercase;
+}
+
+.summary-tile__value {
+  margin-top: 0.25rem;
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+}
+
+.summary-note {
+  padding: 0.6rem 0.75rem;
+  background-color: var(--color-sage-soft);
+  border: 2px solid var(--color-sage-dark);
+  border-radius: var(--radius-pixel);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* Cozy Feedback Toast */
+.game-toast {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  padding: 0.5rem 0.95rem;
+  background-color: var(--color-espresso-deep);
+  border: 2px solid var(--color-gold);
+  border-radius: 999px;
+  color: var(--color-cream-bright);
+  font-family: var(--font-pixel);
+  font-size: 0.76rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.game-toast.is-visible {
+  opacity: 1;
+  animation: toastSlide 180ms ease-out;
+}

@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Brew & Bloom — Core Design System & Global Styles
+   ========================================================================== */
+
+:root {
+  /* Required Core Colour Palette */
+  --color-cream: #F5E6D3;
+  --color-sage: #A8B5A2;
+  --color-rose: #D6A4A4;
+  --color-coffee: #946B4E;
+  --color-espresso: #3D3028;
+  --color-gold: #E8C078;
+
+  /* Derived Cottagecore Shades */
+  --color-cream-bright: #FFF7EC;
+  --color-cream-muted: #E6D2B8;
+  --color-espresso-deep: #241B16;
+  --color-wood-dark: #5C4030;
+  --color-wood-mid: #7D583F;
+  --color-wood-light: #B98B68;
+  --color-sage-dark: #6D7E67;
+  --color-sage-soft: #CDD7C8;
+  --color-rose-dark: #AD7375;
+  --color-gold-bright: #F7D896;
+  --color-gold-dark: #BA8D43;
+  --color-rain-sky: #4D6472;
+  --color-rain-drop: rgba(212, 232, 240, 0.65);
+
+  /* Typography */
+  --font-pixel: 'Courier New', 'Lucida Console', ui-monospace, monospace;
+  --font-ui: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Borders & Pixel Shadows */
+  --border-pixel: 3px solid var(--color-espresso);
+  --shadow-pixel-sm: 0 3px 0 var(--color-espresso-deep);
+  --shadow-pixel-md: 0 5px 0 var(--color-espresso-deep);
+  --shadow-pixel-lg: 0 8px 0 var(--color-espresso-deep), 0 14px 28px rgba(36, 27, 22, 0.45);
+  --inset-bevel: inset 0 2px 0 rgba(255, 247, 236, 0.45), inset 0 -3px 0 rgba(36, 27, 22, 0.22);
+
+  /* Radii & Spacing */
+  --radius-pixel: 6px;
+  --radius-card: 8px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  /* Z-index Scale */
+  --z-scene-bg: 1;
+  --z-scene-mid: 5;
+  --z-scene-fg: 10;
+  --z-hud: 20;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--color-espresso-deep);
+  color: var(--color-espresso);
+  font-family: var(--font-ui);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+/* Crisp Pixel Rendering */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-heading {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Screen Visibility */
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.screen.is-active {
+  display: flex;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared Tactile Pixel Buttons & Panels */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border: var(--border-pixel);
+  border-radius: var(--radius-pixel);
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: var(--inset-bevel), var(--shadow-pixel-sm);
+  transition: transform 120ms ease, background-color 140ms ease, box-shadow 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background-color: var(--color-cream-bright);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: var(--inset-bevel), 0 1px 0 var(--color-espresso-deep);
+}
+
+.pixel-btn--primary {
+  background-color: var(--color-gold);
+  color: var(--color-espresso-deep);
+}
+
+.pixel-btn--primary:hover:not(:disabled) {
+  background-color: var(--color-gold-bright);
+}
+
+.pixel-btn--sage {
+  background-color: var(--color-sage);
+  color: var(--color-espresso-deep);
+}
+
+.pixel-btn--sage:hover:not(:disabled) {
+  background-color: var(--color-sage-soft);
+}
+
+.pixel-btn--rose {
+  background-color: var(--color-rose);
+  color: var(--color-espresso-deep);
+}
+
+.pixel-btn--rose:hover:not(:disabled) {
+  background-color: #E3B8B8;
+}
+
+.pixel-btn--wood {
+  background-color: var(--color-coffee);
+  color: var(--color-cream-bright);
+}
+
+.pixel-btn--wood:hover:not(:disabled) {
+  background-color: var(--color-wood-light);
+}
+
+.pixel-btn--icon {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.pixel-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.wood-panel {
+  background: linear-gradient(180deg, var(--color-wood-mid) 0%, var(--color-wood-dark) 100%);
+  border: var(--border-pixel);
+  border-radius: var(--radius-card);
+  box-shadow: var(--inset-bevel), var(--shadow-pixel-md);
+  color: var(--color-cream);
+}
+
+.parchment-panel {
+  background-color: var(--color-cream);
+  border: var(--border-pixel);
+  border-radius: var(--radius-card);
+  box-shadow: var(--inset-bevel), var(--shadow-pixel-lg);
+  color: var(--color-espresso);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body[data-reduced-motion="true"] *,
+body[data-reduced-motion="true"] *::before,
+body[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
